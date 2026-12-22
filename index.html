@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CryoRamp: serve ice you can vouch for</title>
+<meta name="description" content="Crystal-clear ice, AI that checks every slab, and a reusable pack that gets it there frozen. Prototype in development.">
+<meta name="theme-color" content="#090b0d">
+<link rel="preload" href="assets/fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Marcellus;src:url(assets/fonts/Marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(assets/fonts/HankenGrotesk.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--bg:#090b0d;--ink:#ecf0f1;--soft:#a9b4b9;--line:#2a3136;--ice:#cbe2ea;--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 18px/1.6 Hanken,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,64px);line-height:1.08;letter-spacing:-.015em}
+p{margin:0;max-width:60ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+img,video{display:block;max-width:100%}
+.skip{position:absolute;left:-999px}.skip:focus{left:20px;top:12px;z-index:5;background:var(--ink);color:var(--bg);padding:8px 16px}
+header{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:24px var(--pad)}
+.mark{font:400 24px/1 Marcellus,serif;text-decoration:none}
+nav{display:flex;gap:32px;font-size:16px}
+nav a{text-decoration:none;padding:12px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px var(--pad) clamp(40px,7vh,80px);overflow:hidden;isolation:isolate}
+.hero picture{position:absolute;inset:0;z-index:-1}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:75% 50%;animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
+@keyframes settle{from{transform:scale(1.05);filter:brightness(.35)}to{transform:none;filter:none}}
+h1{font-size:clamp(46px,7.2vw,96px);line-height:1;letter-spacing:-.025em;max-width:8.6em}
+.hero p{margin-top:24px;max-width:36ch;font-size:clamp(18px,1.5vw,21px)}
+.hero a.go{display:inline-block;padding:12px 24px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border-radius:8px}
+.hero a.go:hover{background:var(--ice)}
+.why{padding:clamp(96px,15vw,216px) var(--pad);display:grid;grid-template-columns:7fr 4fr;gap:clamp(40px,8vw,128px);align-items:end}
+.why div p+p{margin-top:20px}
+.soft{color:var(--soft)}
+#loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 50%;z-index:-1;opacity:0;transition:opacity 1.2s}
+#loop.on{opacity:1}
+button{font:600 16px/1.2 Hanken,sans-serif;color:inherit;background:none;border:0;padding:12px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:6px}
+button:hover{color:var(--ice)}
+.acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:32px}
+#still{position:absolute;right:var(--pad);top:76px;font-size:14px;font-weight:500}
+dialog{overflow:hidden;width:min(1200px,94vw,calc((100dvh - 120px)*16/9));max-width:none;padding:0;border:0;background:#000;color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.85)}
+dialog video{width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 120px)}
+dialog form{text-align:right;padding:0 16px}
+.how{padding:0 var(--pad) clamp(96px,13vw,192px)}
+.how>p{margin:24px 0 56px}
+.how>.note{margin:12px 0 0;font-size:15px;color:var(--soft)}
+.how video{width:100%;aspect-ratio:16/9;background:#000}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(28px,5vw,72px)}
+.steps h3{font-size:26px;line-height:1.2;margin-bottom:8px}
+.steps p{color:var(--soft)}
+.pack{position:relative;min-height:min(56.25vw,960px);display:flex;align-items:center;padding:80px var(--pad);isolation:isolate}
+.pack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-1}
+.pack div{max-width:440px}
+.pack p{margin-top:24px}
+.record{padding:clamp(96px,14vw,208px) var(--pad);display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,8vw,128px)}
+.record p{margin-top:24px;color:var(--soft)}
+dl{margin:0;align-self:end}
+dl div{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.pack h2{font-size:clamp(34px,3.6vw,52px)}
+.status{background:var(--ice);color:#0b1114;padding:clamp(72px,10vw,144px) var(--pad)}
+.status>p{margin-top:24px;font-size:20px}
+.targets{display:flex;flex-wrap:wrap;gap:8px 40px;margin:40px 0 0;padding:0;list-style:none;font-weight:500}
+.status>.contact{margin-top:56px}
+footer{padding:56px var(--pad);color:var(--soft);font-size:15px;display:grid;gap:14px}
+footer p{max-width:90ch}
+@media(max-width:800px){
+ body{font-size:17px}nav a:not(:last-child){display:none}
+ .hero img{object-position:50% 30%}#loop{object-position:72% 50%}
+ .hero::after{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(transparent,var(--bg) 78%)}
+ .why,.record,.steps{grid-template-columns:1fr}
+ .pack{display:block;padding:0}.pack img{position:static;aspect-ratio:1;height:auto;object-position:92% 50%}.pack div{padding:40px var(--pad) 0}
+ .how video{margin-inline:calc(var(--pad)*-1);width:calc(100% + var(--pad)*2);max-width:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero img{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="mark" href="#top">CryoRamp</a><nav aria-label="Main"><a href="#how">How it works</a><a href="#pack">The pack</a><a href="#contact">Contact</a></nav></header>
+<main id="main">
+<section class="hero" id="top">
+ <picture><source media="(max-width:800px)" srcset="assets/hero-mobile.jpg"><img src="assets/hero.jpg" alt="A clear block of ice on wet black slate" fetchpriority="high" width="2400" height="1350"></picture>
+ <video id="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" src="assets/hero-loop.mp4"></video>
+ <div><h1>Serve ice you can vouch for</h1><p>Crystal-clear cubes, AI that checks every slab, and a reusable pack that gets them there frozen. In development now.</p><div class="acts"><a class="go" href="#how">See how it works</a><button id="watch" type="button">Watch the film</button></div></div>
+ <button id="still" type="button" hidden>Pause motion</button>
+</section>
+<section class="why">
+ <h2>You check the food. Who checks the ice?</h2>
+ <div><p>In 2018, India’s food regulator ordered non-edible ice to be coloured blue, because industrial ice was ending up in drinks.</p><p class="soft">With CryoRamp, you’ll open one dashboard and see the water, the freeze, the last clean and the trip to your door.</p></div>
+</section>
+<section class="how" id="how">
+ <h2>The cloud in your ice is trapped air</h2>
+ <p class="soft">Freeze water from every side and the air has nowhere to go. CryoRamp is designed to freeze from the bottom up while water runs across the top and carries the air away.</p>
+ <video src="assets/how-it-works.mp4" poster="assets/how-poster.jpg" controls playsinline preload="metadata" aria-label="Animated concept: water flows over a cold plate, clear ice grows upward, the slab is released, cut into cubes and packed"></video>
+ <p class="note">Concept animation, not footage. Temperatures are design targets.</p>
+ <ol class="steps">
+  <li><h3>AI sets the pace</h3><p>It reads the sensors and adjusts the cold as the ice grows, aiming for the fastest freeze that still comes out clear.</p></li>
+  <li><h3>Every slab gets inspected</h3><p>An AI camera flags haze and bubbles before anything is cut.</p></li>
+  <li><h3>Cubes come out matching</h3><p>Taut wires cut each slab into 50&nbsp;mm cubes.</p></li>
+ </ol>
+</section>
+<section class="pack" id="pack">
+ <img src="assets/pack.jpg" alt="Concept cutaway of the cold pack: outer shell, foil vacuum panel, blue phase-change bricks and clear ice cubes inside" loading="lazy" width="2000" height="1125">
+ <div><h2>Still frozen at the door, with nothing plugged in</h2><p>Vacuum panels hold the heat back, and frozen −15&nbsp;°C bricks soak up the rest. When the pack comes home, refreeze the bricks and send it out again.</p><p>We’re designing it to hold for 72 hours, for ice and other frozen goods.</p></div></section>
+<section class="record">
+ <div><h2>When someone asks, show them</h2><p>IoT sensors in the machine and the pack feed our software, so every batch has its own history. Sensors can’t see germs, so accredited labs will test the water and the ice too.</p></div>
+ <dl><div><dt>Water</dt><dd>Dissolved solids, every fill</dd></div><div><dt>Freezing</dt><dd>Plate temperature, full cycle</dd></div><div><dt>Clarity</dt><dd>AI camera check, every slab</dd></div><div><dt>Cleaning</dt><dd>Time of each cycle</dd></div><div><dt>Transit</dt><dd>Pack temperature to the door</dd></div></dl>
+</section>
+<section class="pack">
+ <img src="assets/machine.jpg" alt="Concept image of a waist-height stainless steel ice machine with a clear slab in its open tray" loading="lazy" width="2000" height="1125">
+ <div><h2>Start with one plate and add more as you grow</h2><p>One module, designed for a café, a hotel, a caterer or a food plant. When you need more ice, add plates.</p><p>Crushed and flake ice for fisheries will follow in a later version.</p></div></section>
+<section class="status" id="contact"><h2>Be there for the first batch</h2><p>The prototype isn’t built yet. These are our modelled targets. We’ll test them over 14 months and share what we measure.</p>
+ <ul class="targets"><li>7-hour batch</li><li>55 kg a day</li><li>80% of leftover water recovered</li><li>72 hours in the pack</li></ul>
+ <p class="contact">Want to pilot it, or help us build it?<br>Contact details will be here soon.</p></section>
+</main>
+<dialog id="dlg" aria-label="CryoRamp film"><video id="film" src="assets/film.mp4" poster="assets/film-poster.jpg" controls playsinline preload="none"></video><form method="dialog"><button>Close</button></form></dialog>
+<footer><p>Images and the short film are AI-generated concepts. The how-it-works video is an animation. None of them show a finished product.</p><p>Source: Food Safety and Standards Authority of India, 2018 order on colouring non-edible ice.</p></footer>
+<script>
+const $=i=>document.getElementById(i),loop=$('loop'),still=$('still'),dlg=$('dlg'),film=$('film');
+let wanted=!matchMedia('(prefers-reduced-motion: reduce)').matches,seen=true;
+const sync=()=>{wanted&&seen&&!dlg.open?loop.play().catch(()=>{}):loop.pause();still.textContent=wanted?'Pause motion':'Play motion'};
+loop.addEventListener('playing',()=>loop.classList.add('on'));
+still.hidden=false;still.onclick=()=>{wanted=!wanted;sync()};
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;sync()}).observe(document.querySelector('.hero'));
+$('watch').onclick=()=>{dlg.showModal();film.play().catch(()=>{});sync()};
+dlg.addEventListener('close',()=>{film.pause();sync()});
+</script>
+</body>
+</html>
